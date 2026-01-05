@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-slate-950 text-slate-100;
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.10), transparent 55%),
+      radial-gradient(circle at 100% 0%, rgba(236, 72, 153, 0.12), transparent 55%),
+      radial-gradient(circle at 0% 100%, rgba(56, 189, 248, 0.10), transparent 55%);
+    background-color: #020617;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: rgba(37, 99, 235, 0.8);
+    @apply text-white;
+  }
+
+  /* Subtle scrollbar styling for app-like feel */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full hover:bg-slate-500 transition-colors;
+  }
+}
+
+/* Performance optimizations for smooth animations */
+@layer utilities {
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  .smooth-animation {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-slate-900/60 backdrop-blur-md border border-white/5 rounded-2xl;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  .card-elevated {
+    @apply bg-slate-900/80 border border-white/5 rounded-2xl;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  .badge-soft {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-100;
+  }
+
+  .pill-nav {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Optimize animations for performance */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
